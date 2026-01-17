@@ -1,0 +1,22 @@
+server:
+  port: 8080 # 云端服务端口，固定即可
+  tomcat:
+    uri-encoding: UTF-8
+  ssl:
+    key-store: classpath:music-server.jks  # 证书文件路径，因为放在resources下，直接写文件名
+    key-store-type: JKS  # 证书格式
+    key-alias: music-ssl # 证书别名（和生成命令的-alias一致）
+    key-store-password: 8473148 # 证书密码（你刚才设置的密码）
+    key-password: 8473148 # 密钥密码，和上面一致即可
+spring:
+  servlet:
+    multipart:
+      max-file-size: 100MB # 单首歌最大100MB
+      max-request-size: 500MB
+# 自定义歌曲存储路径
+music:
+  file:
+    #    path: D:/音乐/杂/ # 歌曲存放目录（本地），linux服务器填 /usr/music_files/
+    path: C:/Users/27198/Desktop/家里/sjj/
+  server:
+    base-url: https://192.168.124.6:8080 # 2. 改成阿里云的【公网IP】+ 8080端口

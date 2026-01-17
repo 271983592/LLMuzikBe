@@ -1,0 +1,14 @@
+keytool -genkeypair -alias music-ssl -keyalg RSA -keysize 2048 -storetype JKS -keystore music-server.jks -validity 3650
+keytool -export -alias music-ssl -file my_ca.cer -keystore music-server.jks -rfc
+8473148
+songxiaomei
+
+
+
+keytool -genkeypair     -alias music-ssl     -keyalg RSA     -keysize 2048     -validity 3650     -keystore music-server.jks     -storetype JKS     -dname "CN=47.94.246.110"     -ext SAN=IP:47.94.246.110
+
+
+
+如果是域名访问，把 CN 和 SAN 里的值换成你的域名，SAN 支持多个条目，例如 -ext SAN="DNS:example.com,DNS:www.example.com"。
+
+keytool -exportcert -alias music-ssl -keystore music-server.jks -rfc -file my_ca.cer
